@@ -78,7 +78,7 @@ for (i in 1:length(FITS)) {
 
 COR <- list()  # empty list to store results
 
-## MD COR[[1]] ----
+## MD COR[[1]]
 
 load(file = "data/mule_deer/corridor_sensitivity_LOOCV_all.rda")  # COR_ALL for LOOCV
 COR_TEST <- COR_ALL[[1]]  # save separately
@@ -191,7 +191,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## MD COR[[2]] ----
+## MD COR[[2]] 
 
 COR_TEST <- COR_ALL[[2]]  # save separately
 
@@ -266,7 +266,7 @@ for(i in 1:n) {
 }
 ## Many grid.intersection outputs don't match
 
-### PDFs ----
+### PDFs 
 # Fix non-conforming matrices
 which(SUB[[1]][[1]]$x == FALSE)  # 77
 which(SUB[[1]][[1]]$y == FALSE)  # 78
@@ -333,7 +333,7 @@ SUB[[20]][[1]]$y[[162]] <- TRUE
 which(SUB[[21]][[1]]$y == FALSE)  # 20
 SUB[[21]][[1]]$y[[20]] <- TRUE
 
-### ... ----
+### ... 
 
 # Sum adjusted PDFs
 for (i in 1:n) {
@@ -361,7 +361,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## MD COR[[3]] ----
+## MD COR[[3]] 
 
 COR_TEST <- COR_ALL[[3]]  # save separately
 
@@ -436,7 +436,7 @@ for(i in 1:n) {
 }
 ## Many grid.intersection outputs don't match
 
-### PDFs ----
+### PDFs 
 # Fix non-conforming matrices
 which(SUB[[1]][[1]]$x == FALSE)  # 72
 which(SUB[[1]][[1]]$y == FALSE)  # 73
@@ -582,7 +582,7 @@ which(SUB[[35]][[1]]$y == FALSE)  # 166
 SUB[[35]][[1]]$x[[104]] <- TRUE
 SUB[[35]][[1]]$y[[166]] <- TRUE
 
-### ... ----
+### ... 
 
 # Sum adjusted PDFs
 for (i in 1:n) {
@@ -610,7 +610,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## MD COR[[4]] ----
+## MD COR[[4]] 
 
 COR_TEST <- COR_ALL[[4]]  # save separately
 
@@ -685,7 +685,7 @@ for(i in 1:n) {
 }
 ## Many grid.intersection outputs don't match
 
-### PDFs ----
+### PDFs 
 # Fix non-conforming matrices
 which(SUB[[1]][[1]]$x == FALSE)  # 113
 which(SUB[[1]][[1]]$y == FALSE)  # 114
@@ -862,7 +862,7 @@ which(SUB[[35]][[1]]$y == FALSE)  # 171
 SUB[[35]][[1]]$x[c(109,110)] <- TRUE
 SUB[[35]][[1]]$y[[171]] <- TRUE
 
-### ... ----
+### ... 
 
 # Sum adjusted PDFs
 for (i in 1:n) {
@@ -890,7 +890,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## MD COR[[5]] ----
+## MD COR[[5]]
 
 COR_TEST <- COR_ALL[[5]]  # save separately
 
@@ -965,7 +965,7 @@ for(i in 1:n) {
 }
 ## Many grid.intersection outputs don't match
 
-### PDFs ----
+### PDFs
 # Fix non-conforming matrices
 which(SUB[[1]][[1]]$x == FALSE)  # 280
 which(SUB[[1]][[1]]$y == FALSE)  # 411
@@ -1044,7 +1044,7 @@ which(SUB[[21]][[1]]$y == FALSE)  # 319
 SUB[[21]][[1]]$x[[257]] <- TRUE
 SUB[[21]][[1]]$y[[319]] <- TRUE
 
-### ... ----
+### ... 
 
 # Sum adjusted PDFs
 for (i in 1:n) {
@@ -1072,7 +1072,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## MD COR[[6]] ----
+## MD COR[[6]]
 
 # Cannot evaluate `ctmm:::corridor()` on single corridor traversals
 ## COR_ALL[[6]] consists of the corridor calculated with one of every individual
@@ -1085,7 +1085,7 @@ save(COR, file = "data/mule_deer/corridor_sensitivity_LOOCV.rda")
 
 COR <- list()  # empty list to store results
 
-## JAG COR[[1]] ----
+## JAG COR[[1]]
 
 load(file = "data/jaguar/corridor_sensitivity_LOOCV_all.rda")  # COR_ALL for LOOCV
 COR_TEST <- COR_ALL[[1]]  # save separately
@@ -1201,7 +1201,7 @@ save(COR, file = "data/jaguar/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## JAG COR[[2]] ----
+## JAG COR[[2]]
 
 load(file = "data/jaguar/corridor_sensitivity_LOOCV_all.rda")  # COR_ALL for LOOCV
 COR_TEST <- COR_ALL[[2]]  # save separately
@@ -1323,7 +1323,7 @@ save(COR, file = "data/jaguar/corridor_sensitivity_LOOCV.rda")
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
 
-## JAG COR[[3]] ----
+## JAG COR[[3]]
 
 # Cannot evaluate `ctmm:::corridor()` on single corridor traversals
 ## COR_ALL[[3]] consists of the corridor calculated with one of every individual
@@ -1331,4 +1331,243 @@ save(COR, file = "data/jaguar/corridor_sensitivity_LOOCV.rda")
 ## This produces a single corridor, so there is no need for averaging.
 ## RETURN TO "corridor_sensitivity_traversals.R" FOR RESULTS AND FIGURES
 
+
+# Align UDs to origin ----
+
+## L4OCV ----
+
+# Leave 4 out cross-validation
+# Occurrence Distribution
+OCC_ALL4 <- list()  # empty list for ODs
+for (i in 1:length(DATA[-c(1:3)])) {
+  
+  # Remove one path each iteration
+  SUB <- DATA[-i]
+  corfitsub <- corfits[-i]
+  ## length(SUB) == 6
+  
+  for (j in i:length(SUB[-c(1,2)])) {
+    
+    # Remove 2nd path each iteration
+    SUB2 <- SUB[-j]
+    corfitsub2 <- corfitsub[-j]
+    ## length(SUB2) == 5
+    
+    for (m in j:length(SUB2[-1])) {
+      
+      # Remove 3rd path each iteration
+      SUB3 <- SUB2[-m]
+      corfitsub3 <- corfitsub2[-m]
+      ## length(SUB3) == 4
+      
+      for (n in m:length(SUB3)) {
+        
+        # Remove 4th path each iteration
+        SUB4 <- SUB3[-n]
+        corfitsub4 <- corfitsub3[-n]
+        ## length(SUB4) == 4
+        
+        # Occurrence distribution
+        OCC_ALL4[[paste(i,j+1,m+2,n+3,sep = ",")]] <- occurrence(data = SUB4, CTMM = corfitsub4,
+                                                                 grid = list(dr = c(100,100),
+                                                                             align.to.origin = TRUE))
+        # OCC_ALL4[[paste(i,j+1,m+2,n+3,sep = ",")]] <- paste(names(SUB4))  # CHECK
+      }
+    }
+  }
+}  # L4OCV occurrence
+
+# save(OCC_ALL4, file = "data/mule_deer/occurrence_sensitivity_L4OCV_all.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L4OCV_all.rda")
+
+# Unlist individual distributions
+OCC4 <- list()
+for (i in 1:length(OCC_ALL4)) {
+  OCC4 <- append(OCC4, OCC_ALL4[[i]])
+}
+OCC4 <- mean(OCC4)  # average resulting distributions
+
+# save(OCC4, file = "data/mule_deer/occurrence_sensitivity_L4OCV.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L4OCV.rda")
+
+par(mfrow = c(1,1))
+plot(OCC4)
+
+
+# Corridor distribution
+COR_ALL4 <- list()  # empty list for CDs
+for (i in 1:length(DATA[-c(1:3)])) {
+  
+  # Remove one path each iteration
+  SUB <- DATA[-i]
+  corfitsub <- corfits[-i]
+  ## length(SUB) == 6
+  
+  for (j in i:length(SUB[-c(1,2)])) {
+    
+    # Remove 2nd path each iteration
+    SUB2 <- SUB[-j]
+    corfitsub2 <- corfitsub[-j]
+    ## length(SUB2) == 5
+    
+    for (m in j:length(SUB2[-1])) {
+      
+      # Remove 3rd path each iteration
+      SUB3 <- SUB2[-m]
+      corfitsub3 <- corfitsub2[-m]
+      ## length(SUB3) == 4
+      
+      for (n in m:length(SUB3)) {
+        
+        # Remove 4th path each iteration
+        SUB4 <- SUB3[-n]
+        corfitsub4 <- corfitsub3[-n]
+        ## length(SUB4) == 4
+        
+        # Corridor distribution
+        COR_ALL4[[paste(i,j+1,m+2,n+3,sep = ",")]] <- ctmm:::corridor(data = SUB4, CTMM = corfitsub4,
+                                                                      grid = list(dr = c(100,100), 
+                                                                                  align.to.origin = TRUE))
+      }
+      # WARNINGS:
+      # 1: In ctmm:::corridor: Suggest res.time » 3
+      # 2: In ctmm:::corridor: Suggest res.time » 2                                                                                        
+      # 3: In ctmm:::corridor: Suggest res.time » 2
+    }
+  }
+}  # L4OCV corridor
+
+# save(COR_ALL4, file = "data/mule_deer/corridor_sensitivity_L4OCV_all.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L4OCV_all.rda")
+
+# mean.UD()/mean.ctmm() debug --> x (corridor output) is missing parts of CTMM, like COV.mu 
+## uncertainties not yet propagated for corridor()
+# Assign same ctmm model to COR UDs to allow mean
+for (i in 1:length(COR_ALL4)) {
+  COR_ALL4[[i]]@CTMM <- corfits[[1]]
+}
+
+COR4 <- mean(COR_ALL4)  # average resulting distributions
+
+# save(COR4, file = "data/mule_deer/corridor_sensitivity_L4OCV_fix.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L4OCV_fix.rda")
+
+par(mfrow = c(1,1))
+plot(COR4)
+plot(COR4, level = NA)
+
+
+## L5OCV----
+
+# Leave 5 out cross-validation
+# Occurrence Distribution
+OCC_ALL5 <- list()  # empty list for ODs
+for (i in 1:length(DATA[-1])) {
+  for (j in i:length(DATA[-i])) {
+    
+    # Keep 2 different paths each iteration
+    SUB <- DATA[c(i,j+1)]
+    corfitsub <- corfits[c(i,j+1)]
+    ## length(SUB) == 2
+    
+    # Occurrence distribution
+    OCC_ALL5[[paste(i,j+1,sep = ",")]] <- occurrence(data = SUB, CTMM = corfitsub,
+                                                     grid = list(dr = c(100,100), 
+                                                                 align.to.origin = TRUE))
+    # OCC_ALL5[[paste(i,j+1,sep = ",")]] <- paste(names(SUB))  # CHECK
+  }
+}  # L5OCV occurrence
+
+# save(OCC_ALL5, file = "data/mule_deer/occurrence_sensitivity_L5OCV_all.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L5OCV_all.rda")
+
+# Unlist individual distributions
+OCC5 <- list()
+for (i in 1:length(OCC_ALL5)) {
+  OCC5 <- append(OCC5, OCC_ALL5[[i]])
+}
+OCC5 <- mean(OCC5)  # average resulting distributions
+
+# save(OCC5, file = "data/mule_deer/occurrence_sensitivity_L5OCV.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L5OCV.rda")
+
+par(mfrow = c(1,1))
+plot(OCC5)
+
+
+# Corridor distribution
+COR_ALL5 <- list()  # empty list for CDs
+for (i in 1:length(DATA[-1])) {
+  for (j in i:length(DATA[-i])) {
+    
+    # Keep 2 different paths each iteration
+    SUB <- DATA[c(i,j+1)]
+    corfitsub <- corfits[c(i,j+1)]
+    ## length(DATA6) == 2
+    
+    # Corridor distribution
+    COR_ALL5[[paste(i,j+1,sep = ",")]] <- ctmm:::corridor(data = SUB, CTMM = corfitsub,
+                                                          grid = list(dr = c(100,100), 
+                                                                      align.to.origin = TRUE))
+  } # WARNINGS:
+    # 1: In ctmm:::corridor: Suggest res.time » 2
+    # 2: In ctmm:::corridor: Suggest res.time » 3
+    # 3: In ctmm:::corridor: Suggest res.time » 2
+    # 4: In ctmm:::corridor: Suggest res.time » 3
+    # 5: In ctmm:::corridor: Suggest res.time » 2
+}  # L5OCV corridor
+
+# save(COR_ALL5, file = "data/mule_deer/corridor_sensitivity_L5OCV_all.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L5OCV_all.rda")
+
+# mean.UD()/mean.ctmm() debug --> x (corridor output) is missing parts of CTMM, like COV.mu 
+## uncertainties not yet propagated for corridor()
+# Assign same ctmm model to COR UDs to allow mean()
+for (i in 1:length(COR_ALL5)) {
+  COR_ALL5[[i]]@CTMM <- corfits[[1]]
+}
+
+COR5 <- mean(COR_ALL5)  # average resulting distributions
+
+save(COR, file = "data/mule_deer/corridor_sensitivity_L5OCV_fix.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L5OCV_fix.rda")
+
+par(mfrow = c(1,1))
+plot(COR5)
+plot(COR5, level = NA)
+
+
+## L6OCV ----
+
+# Leave none out cross-validation
+# Occurrence Distribution
+OCC_ALL6 <- occurrence(data = DATA, CTMM = corfits, grid = list(dr = c(100,100)))
+
+# save(OCC_ALL6, file = "data/mule_deer/occurrence_sensitivity_L6OCV_all.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L6OCV_all.rda")
+
+OCC6 <- mean(OCC_ALL6)  # average resulting distributions
+
+# save(OCC6, file = "data/mule_deer/occurrence_sensitivity_L6OCV.rda")
+load(file = "data/mule_deer/occurrence_sensitivity_L6OCV.rda")
+
+par(mfrow = c(1,1))
+plot(OCC6)
+
+
+# Corridor distribution based on all traversals
+## CANNOT EVALUATE CORRIDOR WITH ONLY 1 TRAVERSAL
+COR_ALL6 <- ctmm:::corridor(data = DATA, CTMM = corfits, grid = list(dr = c(100,100), 
+                                                                     align.to.origin = TRUE))
+
+# save(COR_ALL6, file = "data/mule_deer/corridor_sensitivity_L6OCV_all.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L6OCV_all.rda")
+
+COR6 <- COR_ALL6
+
+# save(COR6, file = "data/mule_deer/corridor_sensitivity_L6OCV_fix.rda")
+load(file = "data/mule_deer/corridor_sensitivity_L6OCV_fix.rda")
+
+par(mfrow = c(1,1))
+plot(COR6, level = NA)
 

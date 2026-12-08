@@ -1061,7 +1061,7 @@ RSF_smd <- list()  # empty list
 for (nam in names(tracks_all$md_summer)) {
   RSF_smd[[nam]] <- rsf.fit(tracks_all$md_summer[[nam]], UD = AKDE_smd[[nam]], 
                             R = R, formula = formula, 
-                            integrator = "Riemann")
+                            integrator = "MonteCarlo")
 }
 save(RSF_smd, file = "data/bassing_etal_2022_data/outputs/mule_deer/RSF_md_summer_tel.rda")
 load(file = "data/bassing_etal_2022_data/outputs/mule_deer/RSF_md_summer_tel.rda")
