@@ -1015,7 +1015,7 @@ plot(tracks_all$md_summer, UD = AKDE_smd, R = dem30,  # 95% AKDE w/ CIs
 dev.off()
 
 # Population range
-PKDE_smd <- pkde(tracks_all$md_summer, UD = AKDE_smd, 
+PKDE_smd <- pkde(tracks_all$md_summer, UD = AKDE_smd,
                  # weights = TRUE, 
                  grid = list(dr = c(100,100)))  # unweighted pkde (should fix weights = vector of weights)
 # save(PKDE_smd, file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2.rda")
@@ -1025,8 +1025,10 @@ load(file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2.r
 PKDE_smd <- pkde(tracks_all$md_summer, UD = AKDE_smd, 
                  # weights = TRUE, 
                  grid = list(dr = c(200,200)))  # unweighted pkde (should fix weights = vector of weights)
-save(PKDE_smd, file = "~/Downloads/data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
-load(file = "~/Downloads/data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
+save(PKDE_smd, file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
+load(file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
+# save(PKDE_smd, file = "~/Downloads/data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
+# load(file = "~/Downloads/data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_res200.rda")
 
 # Plot population range estimate
 png(file = "figures/bassing_etal_2022/mule_deer/md_tracks_pkde_summer.png", 
@@ -1045,6 +1047,27 @@ dev.off()
 #   cannot allocate memory block of size 16777216 Tb  -->  PKDE file too large
 
 # HERE ----
+
+# Remove 2 dispersive indivs
+which(names(FITS_smd) == "48MD18")  # 49
+which(names(FITS_smd) == "5MD18")  # 57
+tracks_md <- tracks_all$md_summer[-c(49,57)]
+FITS_smd_80 <- FITS_smd[-c(49,57)]
+AKDE_smd_80 <- AKDE_smd[-c(49,57)]
+# save(AKDE_smd_80, file = "data/bassing_etal_2022_data/outputs/mule_deer/AKDE_md_summer_tel_80indiv.rda")
+load(file = "data/bassing_etal_2022_data/outputs/mule_deer/AKDE_md_summer_tel_80indiv.rda")
+
+# Population range
+PKDE_smd_80 <- pkde(tracks_md, UD = AKDE_smd_80,
+                 # weights = TRUE, 
+                 grid = list(dr = c(100,100)))  # unweighted pkde (should fix weights = vector of weights)
+# save(PKDE_smd_80, file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_80indiv.rda")
+load(file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_80indiv.rda")
+
+# Population iRSF
+pRSF_smd_80 <- rsf.fit(tracks_md, UD = PKDE_smd_80, R = R, formula = formula, 
+                    integrator = "MonteCarlo")
+
 
 # Population integrated resource selection function (iRSF)
 
@@ -1069,11 +1092,17 @@ load(file = "data/bassing_etal_2022_data/outputs/mule_deer/RSF_md_summer_tel.rda
 ###
 
 
+# Change to isotropic == TRUE for PKDE
+PKDE_smd@CTMM$isotropic <- TRUE
+
 # Population iRSF
-pRSF_smd <- rsf.fit(tracks_all$md_summer, UD = PKDE_smd, R = R, formula = formula)
+pRSF_smd <- rsf.fit(tracks_all$md_summer, UD = PKDE_smd, R = R, formula = formula, 
+                    integrator = "MonteCarlo")
 ## ISSUE 1 - reference variable should not be needed (see "pop_rsf_debug.R")
 #           (no factors in raster data, % landcover does not appear to have issues with collinearity)
 # Error in if (reference == "auto") { : argument is of length zero
+## UPDATED ISSUE - CTMM$isotropic
+# Error in !FIT[[i]]$isotropic : invalid argument type
 
 # Population iRSF w/ Year 1 landcover only
 pRSF_smd <- rsf.fit(tracks_all$md_summer, UD = PKDE_smd, R = R, formula = formula_y1)
