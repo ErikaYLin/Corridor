@@ -1065,8 +1065,12 @@ PKDE_smd_80 <- pkde(tracks_md, UD = AKDE_smd_80,
 load(file = "data/bassing_etal_2022_data/outputs/mule_deer/PKDE_md_summer_tel2_80indiv.rda")
 
 # Population iRSF
+tictoc::tic()
 pRSF_smd_80 <- rsf.fit(tracks_md, UD = PKDE_smd_80, R = R, formula = formula, 
                     integrator = "MonteCarlo")
+tictoc::toc()
+save(pRSF_smd_80, file = "data/bassing_etal_2022_data/outputs/mule_deer/pRSF_md_summer_tel_80indiv.rda")
+load(file = "data/bassing_etal_2022_data/outputs/mule_deer/pRSF_md_summer_tel_80indiv.rda")
 
 
 # Population integrated resource selection function (iRSF)
